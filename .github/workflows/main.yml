@@ -1,6 +1,7 @@
 name: Build Android APK
 
 on:
+
   workflow_dispatch:
   push:
     branches: [ main ]
@@ -32,6 +33,19 @@ jobs:
           npx cap init Swaraloka com.example.swaraloka --web-dir=www
           npx cap add android
           npx cap copy android
+
+      - name: Fix Kotlin duplicate classes
+        run: |
+          cat << 'EOF' >> android/app/build.gradle
+
+          configurations.all {
+              resolutionStrategy {
+                  force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+              }
+          }
+          EOF
 
       - name: Build APK
         run: |
