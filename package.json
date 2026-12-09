@@ -1,7 +1,7 @@
 {
   "name": "swaraloka",
   "version": "1.0.0",
-  "scripts": { {
+  "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
